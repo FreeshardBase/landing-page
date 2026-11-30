@@ -75,6 +75,12 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site) : undefined;
     ></script>
   </head>
   <body>
+    <!-- Seasonal campaign banner — remove once the Christmas '26 campaign tears down
+         (see freeshard/marketing/2026-11-28-christmas-campaign.md in the knowledge base). -->
+    <a href="https://christmas.at.freeshard.net/" class="campaign-banner">
+      <span class="campaign-banner-text">{t.banner.christmas}</span>
+      <span class="campaign-banner-cta">{t.banner.christmasCta}</span>
+    </a>
     <header class="site-header">
       <nav class="navbar">
         <div class="container">
@@ -145,6 +151,30 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site) : undefined;
       html {
         scroll-behavior: smooth;
         scroll-padding-top: 80px;
+      }
+
+      .campaign-banner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4);
+        padding: var(--space-3) var(--space-4);
+        background-color: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-size: var(--fs-small);
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .campaign-banner:hover {
+        text-decoration: underline;
+      }
+
+      .campaign-banner-cta {
+        font-weight: 600;
+        white-space: nowrap;
       }
 
       body {
