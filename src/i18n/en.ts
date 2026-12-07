@@ -1,4 +1,8 @@
 export const en = {
+  banner: {
+    christmas: "🎄 Christmas offer: gift someone their own Shard.",
+    christmasCta: "Get a voucher →"
+  },
   nav: {
     useCases: "Your Cloud",
     features: "Benefits",
