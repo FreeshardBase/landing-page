@@ -448,6 +448,8 @@ export const en = {
     }
   },
   signup: {
+    outageTitle: "Temporarily unavailable",
+    outageMessage: "We're currently experiencing a capacity issue with our hosting provider and can't create new shards right now. Please check back in a few hours.",
     trialTitle: "Create your trial shard",
     trialSubtitle: "Your trial shard will be deleted automatically after 24 hours.",
     activateTitle: "Create your shard",
