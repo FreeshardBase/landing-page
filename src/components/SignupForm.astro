@@ -11,10 +11,35 @@ interface Props {
 
 const { lang, mode } = Astro.props;
 const t = (lang === 'en' ? en : de).signup;
+
+// Shard provisioning is down (IONOS Berlin out of physical capacity,
+// freeshard-controller#563). Revert this flag once standby shards are
+// flowing again.
+const SIGNUP_OUTAGE = true;
 ---
 
 <ShardIdBadge />
 
+{SIGNUP_OUTAGE ? (
+  <section class="signup">
+    <div class="container signup-card">
+      <picture>
+        <source
+          srcset={`${BRAND_LOGO_DARK} 1x, ${BRAND_LOGO_DARK_2X} 2x, ${BRAND_LOGO_DARK_4X} 4x`}
+          media="(prefers-color-scheme: dark)"
+        />
+        <img
+          src={BRAND_LOGO_LIGHT}
+          srcset={`${BRAND_LOGO_LIGHT_2X} 2x, ${BRAND_LOGO_LIGHT_4X} 4x`}
+          alt="Freeshard"
+          class="signup-logo"
+        />
+      </picture>
+      <h1>{t.outageTitle}</h1>
+      <p class="muted">{t.outageMessage}</p>
+    </div>
+  </section>
+) : (
 <signup-form
   data-mode={mode}
   data-api="https://controller.freeshard.net/api"
@@ -84,6 +109,7 @@ const t = (lang === 'en' ? en : de).signup;
     </div>
   </section>
 </signup-form>
+)}
 
 <script>
   type Msg = { text: string; ok: boolean | null };

@@ -448,6 +448,8 @@ export const de = {
     }
   },
   signup: {
+    outageTitle: "Vorübergehend nicht verfügbar",
+    outageMessage: "Wir haben aktuell eine Kapazitätsstörung bei unserem Hosting-Anbieter und können gerade keine neuen Shards erstellen. Bitte versuche es in ein paar Stunden erneut.",
     trialTitle: "Erstelle dein Test-Shard",
     trialSubtitle: "Dein Test-Shard wird nach 24 Stunden automatisch gelöscht.",
     activateTitle: "Erstelle dein Shard",
