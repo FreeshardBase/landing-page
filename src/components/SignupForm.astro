@@ -12,10 +12,7 @@ interface Props {
 const { lang, mode } = Astro.props;
 const t = (lang === 'en' ? en : de).signup;
 
-// Shard provisioning is down (IONOS Berlin out of physical capacity,
-// freeshard-controller#563). Revert this flag once standby shards are
-// flowing again.
-const SIGNUP_OUTAGE = true;
+const SIGNUP_OUTAGE = false;
 ---
 
 <ShardIdBadge />
