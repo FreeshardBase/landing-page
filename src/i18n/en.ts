@@ -289,6 +289,11 @@ export const en = {
         tags: ["pricing", "business model", "apps"]
       },
       {
+        question: "Why do I need Freeshard if I can just build my own server with AI now?",
+        answer: "Fair question — AI has made the initial setup genuinely cheap. What it hasn't solved is what happens afterward: backups that quietly stop working, security patches, access control, and noticing when the AI's 'all done!' wasn't actually true. That's the unglamorous part of running a server reliably for years, and it's exactly what we do. If you enjoy that work yourself, you don't need us — but most people would rather not find out the hard way what an agent missed.",
+        tags: ["AI", "self-hosting", "vibe coding", "value proposition"]
+      },
+      {
         question: "Why can't I use Freeshard anonymously?",
         answer: "Honestly: We would prefer anonymous usage. Unfortunately, reality makes this barely feasible. There are people who abuse anonymous services to distribute illegal content that is beyond anything we can imagine or want to tolerate. As operators, we would constantly have to deal with abuse reports and legal consequences, which would be disproportionate to the benefit. If you really want to run your Shard completely anonymously, we recommend looking for a specialized hoster designed exactly for that.",
         tags: ["privacy", "legal", "anonymity"]
