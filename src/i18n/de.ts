@@ -289,6 +289,11 @@ export const de = {
         tags: ["preise", "geschäftsmodell", "apps"]
       },
       {
+        question: "Warum brauche ich Freeshard, wenn ich mir meinen Server jetzt auch mit KI selbst aufsetzen kann?",
+        answer: "Berechtigte Frage — KI hat die anfängliche Einrichtung wirklich günstig gemacht. Was sie nicht gelöst hat, ist das, was danach passiert: Backups, die irgendwann stillschweigend nicht mehr funktionieren, Sicherheitsupdates, Zugriffsrechte, und zu bemerken, wenn das 'fertig!' der KI gar nicht stimmte. Das ist der unglamouröse Teil, einen Server über Jahre zuverlässig zu betreiben, und genau das machen wir. Wenn dir diese Arbeit selbst Spaß macht, brauchst du uns nicht — aber die meisten wollen lieber nicht auf die harte Tour herausfinden, was ein Agent übersehen hat.",
+        tags: ["KI", "selfhosting", "vibe coding", "wertversprechen"]
+      },
+      {
         question: "Warum kann ich Freeshard nicht anonym nutzen?",
         answer: "Ganz ehrlich: Eine anonyme Nutzung wäre uns am liebsten. Leider ist das in der Realität kaum machbar. Es gibt Menschen, die anonyme Dienste missbrauchen, um illegale Inhalte zu verbreiten, die jenseits von allem sind, was wir uns vorstellen oder tolerieren wollen. Als Betreiber müssten wir uns ständig mit Missbrauchsmeldungen und rechtlichen Konsequenzen auseinandersetzen, was in keinem Verhältnis zum Nutzen stünde. Wenn du deinen Shard wirklich komplett anonym betreiben möchtest, empfehlen wir dir, einen spezialisierten Hoster zu suchen, der genau darauf ausgelegt ist.",
         tags: ["datenschutz", "recht", "anonymität"]
