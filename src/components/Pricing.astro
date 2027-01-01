@@ -10,6 +10,41 @@ interface Props {
 const { lang } = Astro.props;
 const content = lang === 'en' ? en : de;
 const t = content.pricing;
+
+// Single source of truth for pricing, shared with the client-side calculator
+// below via define:vars. Values are also used here to render a real price
+// into the static HTML at build time, instead of leaving it to client JS —
+// a JS-only price is invisible to anything that reads the page as text
+// rather than executing it (crawlers, AI agents following llms.txt).
+const vmPricing = { xs: 5.50, s: 11.00, m: 19.80, l: 51.00, xl: 102.00 };
+const diskPricePerGB = 0.04;
+const allowedDiskSizes = [20, 30, 40, 50, 80, 100, 130, 170, 200, 250, 300, 350, 400];
+
+function computeTotal(vmTier: keyof typeof vmPricing, diskGB: number): number {
+  const vmCost = vmPricing[vmTier];
+  const diskCost = diskGB * diskPricePerGB;
+  return (vmCost + diskCost) * 1.5 * 1.19; // *1.5 markup, *1.19 German VAT
+}
+
+function formatPrice(total: number): string {
+  return `€${total.toFixed(2)}`;
+}
+
+const presets = [
+  { tier: 'xs' as const, disk: 10, key: 'starter', specs: '1 vCore, 2 GB RAM', Icon: Sprout },
+  { tier: 's' as const, disk: 50, key: 'collector', specs: '2 vCores, 4 GB RAM', Icon: Camera },
+  { tier: 'm' as const, disk: 250, key: 'family', specs: '4 vCores, 8 GB RAM', Icon: House },
+  { tier: 'l' as const, disk: 250, key: 'premium', specs: '4 vCores, 16 GB RAM', Icon: Gem },
+  { tier: 'xl' as const, disk: 500, key: 'enthusiast', specs: '8 vCores, 32 GB RAM', Icon: Rocket },
+] satisfies { tier: keyof typeof vmPricing; disk: number; key: keyof typeof t.presets; specs: string; Icon: unknown }[];
+
+// Default calculator state: 's' tier, 30 GB disk (slider index 1)
+const defaultTier = 's' as const;
+const defaultDiskGB = allowedDiskSizes[1];
+const defaultTotal = computeTotal(defaultTier, defaultDiskGB);
+const defaultGrossCents = Math.round(defaultTotal * 100);
+const defaultVatCents = defaultGrossCents - Math.round(defaultGrossCents / 1.19);
+const defaultVatNote = t.summary.vatNote.replace('{amount}', formatPrice(defaultVatCents / 100));
 ---
 
 <section id="pricing">
@@ -25,36 +60,15 @@ const t = content.pricing;
       <div class="presets">
         <h3>{t.presetsTitle}</h3>
         <div class="preset-grid">
-          <button type="button" class="preset-card fs-focusable" data-vm-tier="xs" data-disk="10" aria-pressed="false">
-            <span class="fs-glyph"><Sprout size={22} stroke-width={1.5} aria-hidden="true" /></span>
-            <span class="preset-name">{t.presets.starter.name}</span>
-            <span class="preset-specs fs-mono">1 vCore, 2 GB RAM</span>
-            <span class="preset-description">{t.presets.starter.description}</span>
-          </button>
-          <button type="button" class="preset-card fs-focusable" data-vm-tier="s" data-disk="50" aria-pressed="false">
-            <span class="fs-glyph"><Camera size={22} stroke-width={1.5} aria-hidden="true" /></span>
-            <span class="preset-name">{t.presets.collector.name}</span>
-            <span class="preset-specs fs-mono">2 vCores, 4 GB RAM</span>
-            <span class="preset-description">{t.presets.collector.description}</span>
-          </button>
-          <button type="button" class="preset-card fs-focusable" data-vm-tier="m" data-disk="250" aria-pressed="false">
-            <span class="fs-glyph"><House size={22} stroke-width={1.5} aria-hidden="true" /></span>
-            <span class="preset-name">{t.presets.family.name}</span>
-            <span class="preset-specs fs-mono">4 vCores, 8 GB RAM</span>
-            <span class="preset-description">{t.presets.family.description}</span>
-          </button>
-          <button type="button" class="preset-card fs-focusable" data-vm-tier="l" data-disk="250" aria-pressed="false">
-            <span class="fs-glyph"><Gem size={22} stroke-width={1.5} aria-hidden="true" /></span>
-            <span class="preset-name">{t.presets.premium.name}</span>
-            <span class="preset-specs fs-mono">4 vCores, 16 GB RAM</span>
-            <span class="preset-description">{t.presets.premium.description}</span>
-          </button>
-          <button type="button" class="preset-card fs-focusable" data-vm-tier="xl" data-disk="500" aria-pressed="false">
-            <span class="fs-glyph"><Rocket size={22} stroke-width={1.5} aria-hidden="true" /></span>
-            <span class="preset-name">{t.presets.enthusiast.name}</span>
-            <span class="preset-specs fs-mono">8 vCores, 32 GB RAM</span>
-            <span class="preset-description">{t.presets.enthusiast.description}</span>
-          </button>
+          {presets.map(({ tier, disk, key, specs, Icon }) => (
+            <button type="button" class="preset-card fs-focusable" data-vm-tier={tier} data-disk={disk} aria-pressed="false">
+              <span class="fs-glyph"><Icon size={22} stroke-width={1.5} aria-hidden="true" /></span>
+              <span class="preset-name">{t.presets[key].name}</span>
+              <span class="preset-specs fs-mono">{specs}</span>
+              <span class="preset-price fs-mono">{formatPrice(computeTotal(tier, disk))}{t.priceSuffix}</span>
+              <span class="preset-description">{t.presets[key].description}</span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -63,7 +77,7 @@ const t = content.pricing;
           <div class="slider-group">
             <label for="disk-size">
               <span class="slider-label">{t.calculator.diskLabel}</span>
-              <span class="slider-value fs-mono" id="disk-value">30</span>
+              <span class="slider-value fs-mono" id="disk-value">{defaultDiskGB}</span>
             </label>
             <input type="range" id="disk-size" min="0" max="12" value="1" step="1" class="slider"/>
             <div class="slider-markers fs-mono" aria-hidden="true"><span>20</span><span>50</span><span>130</span><span>250</span><span>400</span></div>
@@ -74,9 +88,9 @@ const t = content.pricing;
       <div class="price-summary fs-sheet">
         <div class="breakdown-total">
           <span>{t.summary.totalLabel}</span>
-          <span id="total-price" class="total-price fs-mono"></span>
+          <span id="total-price" class="total-price fs-mono">{formatPrice(defaultTotal)}</span>
         </div>
-        <div id="vat-note" class="vat-note"></div>
+        <div id="vat-note" class="vat-note">{defaultVatNote}</div>
         <div class="cta-wrapper">
           <a href={`/${lang}/trial/`} class="fs-btn fs-btn--primary">{t.summary.ctaButton}</a>
         </div>
@@ -85,20 +99,7 @@ const t = content.pricing;
   </div>
 </section>
 
-<script define:vars={{ t }}>
-  // --- Pricing Data ---
-  const vmPricing = {
-    'xs': 5.50,
-    's': 11.00,
-    'm': 19.80,
-    'l': 51.00,
-    'xl': 102.00
-  };
-  const diskPricePerGB = 0.04;
-
-  // Allowed disk sizes (GB)
-  const allowedDiskSizes = [20, 30, 40, 50, 80, 100, 130, 170, 200, 250, 300, 350, 400];
-
+<script define:vars={{ t, vmPricing, diskPricePerGB, allowedDiskSizes }}>
   // --- Konstanten und DOM-Elemente ---
   const diskSizeEl = document.getElementById('disk-size');
 
@@ -205,7 +206,8 @@ const t = content.pricing;
   .preset-card.active { border-color: var(--data); box-shadow: inset 0 0 0 0.5px var(--data); }
   .preset-card .fs-glyph { width: 40px; height: 40px; margin-bottom: var(--space-4); }
   .preset-name { display: block; font-size: var(--fs-h3); font-weight: 600; margin-bottom: var(--space-1); }
-  .preset-specs { display: block; color: var(--ink); font-size: 11px; margin-bottom: var(--space-3); }
+  .preset-specs { display: block; color: var(--ink); font-size: 11px; margin-bottom: var(--space-1); }
+  .preset-price { display: block; color: var(--data); font-size: var(--fs-small); font-weight: 600; margin-bottom: var(--space-3); }
   .preset-description { display: block; color: var(--ink-muted); font-size: var(--fs-small); line-height: 1.5; flex-grow: 1; }
 
   .calculator {
