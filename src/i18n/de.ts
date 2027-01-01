@@ -294,6 +294,11 @@ export const de = {
         tags: ["KI", "selfhosting", "vibe coding", "wertversprechen"]
       },
       {
+        question: "Wie unterscheidet sich Freeshard von ElfHosted, PikaPods, YunoHost und ähnlichen Selfhosting-Angeboten?",
+        answer: "Das sind reale Lösungen für ein echtes Problem, nur für ein anderes als unseres. ElfHosted und PikaPods betreiben deine Apps auf ihren eigenen, gemeinsam genutzten Servern – du bekommst eigene App-Instanzen, teilst dir aber die zugrunde liegende Maschine mit jedem anderen Konto darauf. YunoHost geht den umgekehrten Weg: Es ist kostenlos und Open Source, aber du installierst und administrierst es selbst auf deiner eigenen Hardware. Freeshard liegt dazwischen: Jeder Besitzer bekommt eine eigene virtuelle Maschine samt Festplatte, auf die niemand sonst Zugriff hat, und wir übernehmen die Administration, die du sonst selbst machen müsstest. Welche Variante passt, hängt davon ab, was du eintauschen willst: gemeinsam genutzte Infrastruktur für einen niedrigeren Preis, deine eigene Zeit für ein kostenloses Tool, oder eine eigene Maschine mit uns in Bereitschaft.",
+        tags: ["wettbewerber", "selfhosting", "wertversprechen"]
+      },
+      {
         question: "Warum kann ich Freeshard nicht anonym nutzen?",
         answer: "Ganz ehrlich: Eine anonyme Nutzung wäre uns am liebsten. Leider ist das in der Realität kaum machbar. Es gibt Menschen, die anonyme Dienste missbrauchen, um illegale Inhalte zu verbreiten, die jenseits von allem sind, was wir uns vorstellen oder tolerieren wollen. Als Betreiber müssten wir uns ständig mit Missbrauchsmeldungen und rechtlichen Konsequenzen auseinandersetzen, was in keinem Verhältnis zum Nutzen stünde. Wenn du deinen Shard wirklich komplett anonym betreiben möchtest, empfehlen wir dir, einen spezialisierten Hoster zu suchen, der genau darauf ausgelegt ist.",
         tags: ["datenschutz", "recht", "anonymität"]
