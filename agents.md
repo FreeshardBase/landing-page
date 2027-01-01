@@ -30,6 +30,10 @@ src/icons/        Inline icon components
 public/           Static assets (logos, favicons)
 ```
 
+## Conventions
+
+- Any number a visitor sees via client-side JS (a price, a calculator result, a counter) should also render a representative value at build time, in the component frontmatter. A client-JS-only value is invisible to anything that reads the page as text rather than executing it — most crawlers, and AI agents reading a page `llms.txt` pointed them to. See `src/components/Pricing.astro` for the pattern: constants and math live in the frontmatter, the client `<script>` receives them via `define:vars` instead of redefining them.
+
 ## Deployment
 
 `.github/workflows/deploy-prod.yml` builds and publishes to GitHub Pages on every push to `main`.
