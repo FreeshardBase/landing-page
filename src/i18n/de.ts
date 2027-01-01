@@ -1,8 +1,4 @@
 export const de = {
-  banner: {
-    christmas: "🎄 Weihnachtsaktion: verschenke einen eigenen Shard.",
-    christmasCta: "Jetzt Gutschein holen →"
-  },
   nav: {
     useCases: "Deine Cloud",
     features: "Vorteile",
